@@ -23,8 +23,8 @@ import zipfile
 from pathlib import Path
 
 HF = "https://huggingface.co"
-GGUF_REPO, GGUF_REV = "BlackwellBoy/Muse-On-The-Loose-30B-GGUF", "main"
-BASALT_REPO, BASALT_REV = "BlackwellBoy/Muse-On-The-Loose-30B-Basalt", "main"
+GGUF_REPO, GGUF_REV = "BlackwellBoy/Muse-On-The-Loose-30B-GGUF", "afc6f2e780effa77dc4afae5f6a4c3cb0109fd97"
+BASALT_REPO, BASALT_REV = "BlackwellBoy/Muse-On-The-Loose-30B-Basalt", "943278618e312679f275a86ecf6855c914f93d16"
 NAME = "Muse-On-The-Loose-30B-"
 
 

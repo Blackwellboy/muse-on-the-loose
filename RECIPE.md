@@ -12,7 +12,7 @@ Measured on 31 December 2026 on one RTX 5090 at 450 W (driver 610.88, Ubuntu 24.
 | mmproj-Muse-On-The-Loose-30B-BF16.gguf | 3,852,786,816 | 27f537d7cdb4525afae4e00800558a24cf1f052a30207c1d0918a5c5e5318730 |
 | Muse-On-The-Loose-30B-NVFP4.basalt | 19,307,681,188 | 16bf5122da3f632a7743cda56dd10dfac1ecfc3eb7bac8585e3c634e1347a66e |
 
-The drafter is [Meta's own file](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF), unchanged.
+All are on Hugging Face: [GGUF](https://huggingface.co/BlackwellBoy/Muse-On-The-Loose-30B-GGUF) and [Basalt](https://huggingface.co/BlackwellBoy/Muse-On-The-Loose-30B-Basalt). The drafter is [Meta's own file](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF), unchanged.
 
 ## GGUF files
 
