@@ -312,7 +312,7 @@ def engine_env(home):
 
 def command(exe, p, paths, host, port):
     if p["size"] == "fast":
-        return [str(exe), "serve", str(paths["fast"]), "--host", host, "--port", str(port), "--kv", "int8",
+        return [str(exe), "serve", str(paths["fast"]), "--alias", "muse-on-the-loose", "--host", host, "--port", str(port), "--kv", "int8",
                 "--vision", "dynamic", "--health-loading", "503", "--max-context", str(p["ctx"]), "--max-running", "1"]
     cmd = [str(exe), "-m", str(paths[p["size"]]), "--alias", "muse-on-the-loose", "--host", host, "--port", str(port),
            "-ngl", "999", "-fa", "on", "-ctk", p["kv"], "-ctv", p["kv"], "--jinja", "-c", str(p["ctx"]), "--parallel", "1"]
@@ -430,6 +430,13 @@ def main(argv=None):
         model = wait_and_try(proc, url, 900)
         say(f"Muse is ready and answered a test question.\n    Address: {url}/v1   Model name: {model}\n    Press Ctrl+C to stop it.")
         return proc.wait()
+    except KeyboardInterrupt:
+        # Ctrl+C reached the server too: let it finish on its own before pushing.
+        try:
+            proc.wait(15)
+        except subprocess.TimeoutExpired:
+            pass
+        raise
     finally:
         if proc.poll() is None:
             proc.terminate()
