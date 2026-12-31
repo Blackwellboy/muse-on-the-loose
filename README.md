@@ -18,7 +18,7 @@ You then have an OpenAI-compatible server at `http://127.0.0.1:8004/v1`. Run the
 | RTX 5090, Linux or WSL | NVFP4, 19.3 GB | Basalt | 11.6 GB | 525 |
 | 32 GB, other cases | Q6_K, 22.9 GB | llama.cpp with Meta's drafter | 6.0 GB | 246 |
 
-All were tested on one RTX 5090. The 16 and 24 GB cards were simulated by limiting its memory, with 1 GB kept free for the desktop, so a real smaller card fits the same but writes slower. [RECIPE.md](RECIPE.md) has the quality results, how the files were made and how we tested them.
+All were tested on one RTX 5090. The 16 and 24 GB cards were simulated by limiting its memory, with 1 GB kept free for the desktop, so a real smaller card should fit the same but write slower. We have not run the script on a real 16 or 24 GB card, or with the engine build it picks for older drivers. [RECIPE.md](RECIPE.md) has the quality results, how the files were made and how we tested them.
 
 ## Options
 
