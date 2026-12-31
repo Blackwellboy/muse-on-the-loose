@@ -68,7 +68,9 @@ ENGINES = {
         _e(_LC, "llama-b13563-bin-win-cuda-12.4-x64.zip", 407622859, "dced4fab3ebf0da06bf015412d7ea37efcfb0df32b9a00b2b3dc352cca8ae90d"),
         _e(_LC, "cudart-llama-bin-win-cuda-12.4-x64.zip", 391443627, "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6")],
     ("basalt", "Linux", "new"): [
-        _e(_BA, "basalt-v0.11.0-linux-x64.tar.gz", 111094181, "393250d0c20e77e64867fb1edc11b9703d5d31d4ea129343b500070515854fdc")],
+        _e(_BA, "basalt-v0.11.0-linux-x64.tar.gz", 111094181, "393250d0c20e77e64867fb1edc11b9703d5d31d4ea129343b500070515854fdc"),
+        # Basalt needs cuBLAS 13 and does not bring it. This package has it, so nobody has to install the CUDA toolkit.
+        _e(_LC, "cudart-llama-b13563-bin-ubuntu-cuda-13.5-x64.tar.gz", 444080217, "7557b2dfba857430c3b22bd8a3a2cd9da4f874c72f536524462574890ab8f7b3")],
 }
 
 FULL = 262144

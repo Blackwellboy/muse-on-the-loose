@@ -108,7 +108,7 @@ class Download(unittest.TestCase):
         self.assertEqual(list(self.dir.iterdir()), [])
 
     def test_changed_file_is_not_trusted_or_deleted(self):
-        path = muse.fetch(self.item, self.dir, wait=0); path.write_bytes(b"x" * len(self.data))
+        path = muse.fetch(self.item, self.dir, wait=0); path.write_bytes(b"x" * len(self.data)); os.utime(path, (1, 1))  # a change within the same clock tick would look unchanged
         with self.assertRaisesRegex(muse.Stop, "not the file"):
             muse.fetch(self.item, self.dir, wait=0)
         self.assertTrue(path.exists())
