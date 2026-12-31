@@ -118,6 +118,18 @@ class Download(unittest.TestCase):
             muse.fetch(dict(self.item, url=self.item["url"][:-1] + "gone"), self.dir, wait=0)
 
 
+class MissingUv(unittest.TestCase):
+    def test_is_reported_before_any_download(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.multiple(
+                muse, find_cards=lambda: [card(32607, 12.0)], glibc=lambda: (2, 39), get_engine=mock.DEFAULT, fetch=mock.DEFAULT) as m, \
+                mock.patch.object(muse.shutil, "which", lambda n: None), mock.patch.object(muse.platform, "system", lambda: "Linux"), \
+                mock.patch.object(muse.shutil, "disk_usage", lambda p: mock.Mock(free=10**12)):
+            self.assertEqual(muse.main(["--check", "--dir", d]), 0)
+            with self.assertRaisesRegex(muse.Stop, "uv"):
+                muse.main(["--dir", d])
+            m["fetch"].assert_not_called(); m["get_engine"].assert_not_called()
+
+
 class Unpack(unittest.TestCase):
     def test_paths_outside_the_folder_are_refused(self):
         with tempfile.TemporaryDirectory() as d:

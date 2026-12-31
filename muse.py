@@ -74,6 +74,7 @@ ENGINES = {
 }
 
 FULL = 262144
+UV_HINT = "which the fast version needs. Install it from https://docs.astral.sh/uv/ or use --size Q6_K."
 # need = free card memory in MiB for a 256K chat: what we measured in use, plus a little.
 SIZES = {
     "IQ3_M": {"for": "16 GB cards", "need": 14100, "kv": "q4_0", "drafter": False},
@@ -289,7 +290,7 @@ def get_engine(key, base):
     if key[0] == "basalt" and not ready.exists():
         uv = shutil.which("uv")
         if not uv:
-            raise Stop("The fast version needs uv (https://docs.astral.sh/uv/). Install it, or use --size Q6_K.")
+            raise Stop("uv is missing; " + UV_HINT)
         say("Setting up Basalt's Python parts")
         if subprocess.run([uv, "sync"], cwd=found[0].parent.parent).returncode:
             raise Stop("uv sync failed; see the lines above. You can use --size Q6_K instead.")
@@ -376,6 +377,7 @@ def main(argv=None):
     size = o.size or pick(card, system, glibc())
     if size == "fast" and not fast_ok(card, system, glibc()):
         raise Stop("The fast version needs Linux or WSL, an RTX 50 series card, driver 580 and glibc 2.38 (Ubuntu 24.04).")
+    no_uv = size == "fast" and not shutil.which("uv")
     p = plan(size, card, o.pictures, o.ctx)
     key = engine_for(size, card, system)
     base = o.dir.expanduser().resolve()
@@ -400,8 +402,12 @@ def main(argv=None):
     full = p["ctx"] == FULL and card["free"] < p["need"]
     if full:
         print(f"Card:    {card['free'] / 1024:.1f} GB free, but this needs about {p['need'] / 1024:.1f} GB")
+    if no_uv:
+        print("Missing: uv, " + UV_HINT)
     if o.check:
         return 0
+    if no_uv:
+        raise Stop("uv is missing; " + UV_HINT)
     if need_gb + 2 > free_gb:
         raise Stop("Not enough disk space. Use --dir to choose another drive.")
 
