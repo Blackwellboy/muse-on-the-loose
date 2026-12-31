@@ -118,6 +118,20 @@ class Download(unittest.TestCase):
             muse.fetch(dict(self.item, url=self.item["url"][:-1] + "gone"), self.dir, wait=0)
 
 
+class Space(unittest.TestCase):
+    def test_a_stopped_download_counts_only_what_is_left(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); c = card(16376); p = muse.plan("IQ3_M", c, False, muse.FULL); key = muse.engine_for("IQ3_M", c, "Linux")
+            fresh = muse.space_needed(p, key, d)
+            (d / "models").mkdir(); (d / "downloads").mkdir()
+            with open(d / "models" / (muse.FILES["IQ3_M"]["name"] + ".part"), "wb") as f:
+                f.truncate(10 ** 10)
+            (d / "downloads" / muse.ENGINES[key][0]["name"]).touch()
+            self.assertEqual(fresh - muse.space_needed(p, key, d), 10 ** 10 + muse.ENGINES[key][0]["size"])
+            (d / "engine").mkdir(); (d / "engine" / ("-".join(key) + ".ready")).touch()
+            self.assertEqual(muse.space_needed(p, key, d), muse.FILES["IQ3_M"]["size"] - 10 ** 10)
+
+
 class MissingUv(unittest.TestCase):
     def test_is_reported_before_any_download(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.multiple(

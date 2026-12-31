@@ -275,6 +275,20 @@ def unpack(archive, folder):
         t.extractall(folder, **({"filter": "tar"} if hasattr(tarfile, "tar_filter") else {}))
 
 
+def space_needed(p, key, base):
+    """Bytes still to write, not counting what an earlier run left behind."""
+    def left(item, folder):
+        if (folder / item["name"]).exists():
+            return 0
+        part = folder / (item["name"] + ".part")
+        return max(0, item["size"] - (part.stat().st_size if part.exists() else 0))
+
+    total = sum(left(FILES[f], base / "models") for f in p["files"])
+    if not (base / "engine" / ("-".join(key) + ".ready")).exists():
+        total += sum(left(i, base / "downloads") + 3 * i["size"] for i in ENGINES[key])  # unpacked it is up to 3 times as big
+    return total
+
+
 def get_engine(key, base):
     home, ready = base / "engine" / "-".join(key), base / "engine" / ("-".join(key) + ".ready")
     exe = {"llama": "llama-server", "basalt": "basalt"}[key[0]] + (".exe" if key[1] == "Windows" else "")
@@ -390,10 +404,7 @@ def main(argv=None):
     for n in p["notes"]:
         print(n)
     models = base / "models"
-    missing = [i for i in [FILES[f] for f in p["files"]] if not (models / i["name"]).exists()]
-    if not (base / "engine" / ("-".join(key) + ".ready")).exists():
-        missing += [dict(i, size=i["size"] * 4) for i in ENGINES[key]]  # the archive plus what it unpacks to
-    need_gb = sum(i["size"] for i in missing) / 1e9
+    need_gb = space_needed(p, key, base) / 1e9
     where = base
     while not where.exists():
         where = where.parent
