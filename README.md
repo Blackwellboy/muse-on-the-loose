@@ -2,12 +2,21 @@
 
 An uncensored Muse Glimmer 1.5 30B that holds a 256K chat on a 16 GB, 24 GB or 32 GB NVIDIA card. This script picks the right file for your card, downloads it, checks it and starts it.
 
+Linux or WSL:
+
 ```
 curl -fsSLO https://raw.githubusercontent.com/Blackwellboy/muse-on-the-loose/main/muse.py
 python3 muse.py
 ```
 
-You then have an OpenAI-compatible server at `http://127.0.0.1:8004/v1`. Run the same command again to start it next time. On Windows, type `python` instead of `python3`.
+Windows, in PowerShell or the command prompt:
+
+```
+curl.exe -fsSLO https://raw.githubusercontent.com/Blackwellboy/muse-on-the-loose/main/muse.py
+python muse.py
+```
+
+You then have an OpenAI-compatible server at `http://127.0.0.1:8004/v1`. Run the same command again to start it next time.
 
 ## What you get
 
